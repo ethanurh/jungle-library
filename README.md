@@ -4,29 +4,9 @@ An Oracle database for a library: members, employees, books, borrowing, payments
 
 ## Data model
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#0B1B33", "primaryTextColor": "#F0F6FC", "primaryBorderColor": "#58A6FF", "lineColor": "#58A6FF", "tertiaryColor": "#071225"}}}%%
-erDiagram
-    PERSON ||--o{ PERSON_PHONE : has
-    PERSON ||--o| EMPLOYEE : "can be"
-    PERSON ||--o| LIBRARY_CARD : "can hold"
-    PERSON ||--o{ BORROWING_RECORD : borrows
-    PERSON ||--o{ BOOK_COMMENT : writes
-    EMPLOYEE ||--o{ RECEPTIONIST_TRAINING : "gives or gets"
-    EMPLOYEE ||--o{ CATALOGING_WORK : logs
-    EMPLOYEE ||--o{ BORROWING_RECORD : "checks out"
-    EMPLOYEE ||--o{ MEMBER_INQUIRY : answers
-    LIBRARY_CARD ||--o{ GUEST_LOG : "brings guests"
-    LIBRARY_CARD ||--o{ CARD_PROMOTION : gets
-    LIBRARY_CARD ||--o{ MEMBER_INQUIRY : asks
-    PROMOTION ||--o{ CARD_PROMOTION : "applies to"
-    PUBLISHER ||--o{ BOOK : publishes
-    BOOK ||--o{ BOOK_AUTHOR : "written by"
-    AUTHOR ||--o{ BOOK_AUTHOR : writes
-    BOOK ||--o{ BORROWING_RECORD : "borrowed in"
-    BOOK ||--o{ BOOK_COMMENT : reviewed
-    PAYMENT |o--o{ BORROWING_RECORD : "pays for"
-```
+![Diagram of the 17 tables and how they connect](data_model.svg)
+
+A fork marks the "many" side: one person can have many borrowing records. A line with no fork is one-to-one.
 
 Employees and members share one `Person` table, so someone can be both without storing their details twice.
 
